@@ -1,0 +1,14 @@
+{
+  "request": {
+    "url": "/code/123",
+    "method": "GET"
+  },
+  "response": {
+    "status": "200",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "example_client_get_code_response.json"
+  }
+}
+

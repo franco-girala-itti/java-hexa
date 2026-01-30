@@ -1,0 +1,31 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="LOCAL" type="Application" factoryName="Application">
+    <envs>
+      <env name="ADAPTER_CONFIGURATION" value="vm" />
+      <env name="APP_LOGGING_LEVEL" value="INFO" />
+      <env name="AWS_REGION" value="us-east-1" />
+      <env name="AWS_SQS_ENABLED" value="true" />
+      <env name="AWS_SQS_ENDPOINT" value="http://localhost.localstack.cloud:4566" />
+      <env name="CLIENT_URL" value="feingClientURL" />
+      <env name="QUEUE_ACK_MODE" value="ON_SUCCESS" />
+      <env name="QUEUE_ACK_ORDER" value="PARALLEL" />
+      <env name="QUEUE_BATCH_EXAMPLE_ENABLED" value="true" />
+      <env name="QUEUE_BATCH_EXAMPLE_NAME" value="my-bach-example-queue" />
+      <env name="QUEUE_EXAMPLE_ENABLED" value="true" />
+      <env name="QUEUE_EXAMPLE_NAME" value="my-example-queue" />
+      <env name="QUEUE_MAX_CONCURRENT_MESSAGES" value="5" />
+      <env name="QUEUE_MAX_DELAY_BETWEEN_POLLS" value="2" />
+      <env name="QUEUE_MAX_INFLIGHT_MESSAGES_PER_QUEUE" value="5" />
+      <env name="QUEUE_MAX_MESSAGES_PER_POLL" value="5" />
+      <env name="QUEUE_MESSAGE_VISIBILITY_SECONDS" value="null" />
+      <env name="QUEUE_POLL_TIMEOUT" value="1" />
+      <env name="spring.profiles.active" value="local" />
+    </envs>
+    <option name="MAIN_CLASS_NAME" value="py.ueno.hexagonal.template.Application" />
+    <module name="hexagonal-template" />
+    <option name="PROGRAM_PARAMETERS" value="-Dspring.profiles.active=local" />
+    <method v="2">
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="clean compile" />
+    </method>
+  </configuration>
+</component>

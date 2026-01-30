@@ -1,0 +1,72 @@
+management:
+    endpoint:
+        health:
+            show-details: never
+    endpoints:
+        web:
+            exposure:
+                include: health
+            base-path: /
+
+springdoc:
+    api-docs:
+        enabled: false
+    swagger-ui:
+        url: /openapi.yml
+
+spring:
+    cloud:
+        aws:
+            # Autoconfiguration
+            sqs:
+                # Default true
+                enabled: ${AWS_SQS_ENABLED}
+                # Default localhost:4566
+                endpoint: ${AWS_SQS_ENDPOINT}
+            region:
+                # Default eu-west-1
+                static: ${AWS_REGION}
+            listener:
+                # Maximum number of inflight messages per queue. Default 10
+                max-inflight-messages-per-queue: ${QUEUE_MAX_INFLIGHT_MESSAGES_PER_QUEUE}
+                # Maximum number of messages to be received per poll. Default 10
+                max-messages-per-poll: ${QUEUE_MAX_MESSAGES_PER_POLL}
+                # Maximum amount of time to wait for messages in a poll. Default 10 seconds
+                poll-timeout: ${QUEUE_POLL_TIMEOUT}
+            # NO Autoconfiguration
+            sqs-container-options:
+                # For detailed options check:
+                # https://docs.awspring.io/spring-cloud-aws/docs/3.2.0/reference/html/index.html#sqscontaineroptions-descriptions
+                # maxConcurrentMessages default 10 (max Integer.MAX_VALUE)
+                max-concurrent-messages: ${QUEUE_MAX_CONCURRENT_MESSAGES}
+                # maxMessagesPerPoll default 10 (max Integer.MAX_VALUE)
+                max-messages-per-poll: ${QUEUE_MAX_MESSAGES_PER_POLL}
+                # pollTimeout default 10 seconds
+                poll-timeout: ${QUEUE_POLL_TIMEOUT}
+                # maxDelayBetweenPolls default 10 seconds
+                max-delay-between-polls: ${QUEUE_MAX_DELAY_BETWEEN_POLLS}
+                # acknowledgementMode default ON_SUCCESS (ON_SUCCESS, ALWAYS, MANUAL)
+                acknowledgement_mode: ${QUEUE_ACK_MODE}
+                # acknowledgementOrdering
+                acknowledgement_ordering: ${QUEUE_ACK_ORDER}
+                # messageVisibility null
+                message_visibility_seconds: ${QUEUE_MESSAGE_VISIBILITY_SECONDS}
+            listener-options:
+                batch-example:
+                    # Allows us to enable or disable the listener
+                    enabled: ${QUEUE_BATCH_EXAMPLE_ENABLED}
+                    # Listener queue name
+                    queue: ${QUEUE_BATCH_EXAMPLE_NAME}
+                example:
+                    # Allows us to enable or disable the listener
+                    enabled: ${QUEUE_EXAMPLE_ENABLED}
+                    # Listener queue name
+                    queue: ${QUEUE_EXAMPLE_NAME}
+
+traceIdHeader: X-Trace-Id
+
+example:
+    adapters:
+        configuration: ${ADAPTER_CONFIGURATION} # "vm" or "ws"
+    client:
+        url: ${CLIENT_URL}

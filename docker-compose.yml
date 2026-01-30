@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  localstack:
+    image: localstack/localstack
+    container_name: localstack
+    ports:
+      - "4566:4566" # LocalStack edge port
+      - "4510:4510" # LocalStack internal port (for local development)
+    environment:
+      - SERVICES=sqs
+    volumes:
+      - ./init-localstack.sh:/etc/localstack/init/ready.d/init-localstack.sh
+
+  wiremock:
+    image: wiremock/wiremock:latest
+    entrypoint: ["/docker-entrypoint.sh", "--global-response-templating", "--disable-gzip", "--verbose"]
+    volumes:
+      - ./wiremock:/home/wiremock
+    ports:
+      - 8000:8080
+      - 8443:8443

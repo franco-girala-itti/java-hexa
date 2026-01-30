@@ -1,0 +1,48 @@
+management:
+    endpoint:
+        health:
+            show-details: always
+
+springdoc:
+    api-docs:
+        enabled: false
+    swagger-ui:
+        url: /openapi.yml
+
+spring:
+    profiles:
+        active: test
+    cloud:
+        aws:
+            sqs:
+                enabled: true
+                endpoint: localhost:4566
+            region:
+                static: us-east-1
+            listener:
+                max-inflight-messages-per-queue: 5
+                max-messages-per-poll: 5
+                poll-timeout: 1
+            sqs-container-options:
+                max-concurrent-messages: 5
+                max-messages-per-poll: 5
+                poll-timeout: 1
+                max-delay-between-polls: 2
+                acknowledgement_mode: ON_SUCCESS
+                acknowledgement_ordering: PARALLEL
+                message_visibility_seconds: null
+            listener-options:
+                batch-example:
+                    enabled: true
+                    queue: my-batch-example-queue
+                example:
+                    enabled: true
+                    queue: my-example-queue
+
+traceIdHeader: X-Trace-Id
+
+example:
+    adapters:
+        configuration: ws
+    client:
+        url: willBeChangedByExampleBaseITMethodConfigureProperties

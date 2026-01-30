@@ -1,0 +1,38 @@
+common: &default_settings
+  agent_enabled: true
+
+  app_name: hexagonal_architecture_template[default]
+  license_key: <%= ENV["NEW_RELIC_LICENSE_KEY"] %>
+
+  application_logging:
+    forwarding:
+      enabled: false
+
+  labels: &default_labels
+    company: ueno
+    squad: care&communication
+    service_name: hexagonal_architecture_template
+
+#Null Platform Configuration
+#For the environment-specific settings to work, parameter NEW_RELIC_ENVIRONMENT must be created in null platform.
+#The value of this parameter must be the name of the environment (dev, staging, prod).
+dev:
+  <<: *default_settings
+  app_name: hexagonal_architecture_template[dev]
+  labels:
+    <<: *default_labels
+    env: dev
+
+staging:
+  <<: *default_settings
+  app_name: hexagonal_architecture_template[stg]
+  labels:
+    <<: *default_labels
+    env: staging
+
+prod:
+  <<: *default_settings
+  app_name: hexagonal_architecture_template[prod]
+  labels:
+    <<: *default_labels
+    env: prod

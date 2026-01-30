@@ -1,0 +1,14 @@
+{
+  "request": {
+    "url": "/code/",
+    "method": "GET"
+  },
+  "response": {
+    "status": "500",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "user_track_event_001.json"
+  }
+}
+

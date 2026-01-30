@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: "Hexagonal Architecture Template"
+  description: "Template repository with example API"
+  version: 1.0.0
+  contact:
+    email: "communications@itti.digital"
+servers:
+  - url: http://localhost:8080
+    description: Local Host
+  - url: <your-develepment-server>/api/hexagonal
+    description: Development server
+paths:
+  /v1/examples:
+    post:
+      tags:
+        - "Examples"
+      summary: Creates an Example
+      operationId: create-example
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExampleRequest"
+      responses:
+        200:
+          description: Example successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleResponse'
+        400:
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ExampleRequest:
+      type: object
+      properties:
+        toBeUpdatedExampleField:
+          type: string
+          description: should be alphanumeric with no more than 10 characters
+    ExampleResponse:
+      type: object
+      properties:
+        updatedExampleField:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Invalid Request
+        status:
+          type: integer
+          example: 422
+        traceId:
+          type: string
+          example: 550e8400-e29b-41d4-a716-446655440000
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: code
+              message:
+                type: string
+                example: Invalid code
